@@ -22,6 +22,8 @@ h1{font-size:26px;line-height:1.35;margin:6px 0 8px;font-weight:900}
 .lead{color:var(--mute);font-size:15px;margin:0}
 .list{display:grid;gap:14px;padding:20px 0 8px}
 a.card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;color:inherit;text-decoration:none;min-height:112px}
+a.card:target{border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+html{scroll-padding-top:14px}
 a.card:active{transform:scale(.99)}
 .card img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#fff}
 .no{font-family:"Barlow Condensed",sans-serif;color:var(--yellow);font-size:15px;letter-spacing:.12em}
@@ -50,7 +52,7 @@ footer a{color:var(--mute);margin-right:14px}
 <main><div class="wrap">
 <div class="list">
 <a class="card" href="vd.html"><img src="../img/g1.webp" alt="計算ツールの画面" width="96" height="96"><div><div class="no">01</div><h2>電圧降下とケーブル太さの計算</h2><p>長さと電流を入れると、太さごとの電圧降下が出ます。式と係数も画面に出ます。</p><span class="first">まず：いまの回路を1つ入れる</span></div></a>
-<a class="card" href="mitsumori-arari.xlsx"><img src="../img/g2.webp" alt="見積書の画面" width="96" height="96"><div><div class="no">02</div><h2>工事見積書（粗利が見える版）</h2><p>エクセルです。内訳を入れると、粗利と率、出す見積書までつながります。</p><span class="first">まず：労務単価を自社の数字に</span></div></a>
+<a class="card" id="mitsumori" href="mitsumori-arari.xlsx"><img src="../img/g2.webp" alt="見積書の画面" width="96" height="96"><div><div class="no">02</div><h2>工事見積書（粗利が見える版）</h2><p>エクセルです（パソコンで開くのがおすすめ）。内訳を入れると、粗利と率、出す見積書までつながります。</p><span class="first">まず：労務単価を自社の数字に</span></div></a>
 <a class="card" href="takeoff.html"><img src="../img/g3.webp" alt="集計ツールの画面" width="96" height="96"><div><div class="no">03</div><h2>数量拾いの自動集計</h2><p>拾ったメモを貼ると、品名ごとにまとまります。ロス5%は m の行にだけのります。</p><span class="first">まず：メモをそのまま貼る</span></div></a>
 <a class="card" id="ai" href="drawing-ai.html"><img src="../img/g4.webp" alt="手順書の表紙" width="96" height="96"><div><div class="no">04</div><h2>図面をAIに読ませて、拾いの下書きを作る手順</h2><p>コピーして使える指示文が10本。AIに任せる所と、人が見る所を分けています。</p><span class="first">まず：指示文1（凡例）だけ試す</span></div></a>
 <a class="card" href="tool-guide.html"><img src="../img/g5.webp" alt="手順書の表紙" width="96" height="96"><div><div class="no">05</div><h2>AIに、自分用の計算ツールを作らせる手順書</h2><p>作る物を4行で書くところから、手計算で確かめるところまで。</p><span class="first">まず：作る物を4行で書く</span></div></a>
