@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>道具箱｜見積と図面の5点セット｜やすくに（建設・電気×AI）</title>
+<meta name="description" content="電圧降下の計算、数量拾いの集計、粗利が見える見積書、AIに図面を読ませる手順。LINEで配っている5点セットの入口です。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1430;--navy2:#111d42;--yellow:#f5c400;--line:#06c755;--ink:#e9edf7;--mute:#9aa6c4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:500;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px}
+.en{font-family:"Barlow Condensed",sans-serif;letter-spacing:.18em;color:var(--yellow);font-size:14px}
+h1{font-size:26px;line-height:1.35;margin:6px 0 8px;font-weight:900}
+.h1s{font-size:18px;font-weight:700;margin:0 0 6px}
+.lead{color:var(--mute);font-size:15px;margin:0}
+.list{display:grid;gap:14px;padding:20px 0 8px}
+a.card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;color:inherit;text-decoration:none;min-height:112px}
+a.card:active{transform:scale(.99)}
+.card img{width:96px;height:96px;object-fit:cover;border-radius:10px;background:#fff}
+.no{font-family:"Barlow Condensed",sans-serif;color:var(--yellow);font-size:15px;letter-spacing:.12em}
+.card h2{font-size:18px;line-height:1.4;margin:0 0 2px;font-weight:700}
+.card p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
+.first{display:inline-block;margin-top:6px;font-size:13px;color:var(--navy);background:var(--yellow);border-radius:999px;padding:2px 10px;font-weight:700}
+.sub{font-size:13px;color:var(--mute);margin:4px 0 0}
+.sub a{color:var(--ink)}
+.next{margin:22px 0;padding:20px 18px;border-radius:14px;background:#fff;color:#0a1430}
+.next h2{font-size:19px;margin:0 0 6px;font-weight:900;line-height:1.45}
+.next p{margin:0 0 14px;font-size:15px}
+.btn{display:block;text-align:center;background:var(--yellow);color:#0a1430;font-weight:900;text-decoration:none;border-radius:12px;padding:15px 12px;font-size:17px}
+.note{font-size:13px;color:var(--mute);padding:6px 0 0}
+footer{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding:18px 0 34px;font-size:13px;color:var(--mute)}
+footer a{color:var(--mute);margin-right:14px}
+@media(min-width:640px){h1{font-size:32px}a.card{grid-template-columns:120px 1fr}.card img{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="en">TOOL BOX</div>
+<h1>道具箱</h1>
+<p class="h1s">今日つかう1つから、開いてください。</p>
+<p class="lead">どれも無料です。スマホでそのまま動きます（②はエクセル）。</p>
+</div></header>
+<main><div class="wrap">
+<div class="list">
+<a class="card" href="vd.html"><img src="../img/g1.webp" alt="計算ツールの画面" width="96" height="96"><div><div class="no">01</div><h2>電圧降下とケーブル太さの計算</h2><p>長さと電流を入れると、太さごとの電圧降下が出ます。式と係数も画面に出ます。</p><span class="first">まず：いまの回路を1つ入れる</span></div></a>
+<a class="card" href="mitsumori-arari.xlsx"><img src="../img/g2.webp" alt="見積書の画面" width="96" height="96"><div><div class="no">02</div><h2>工事見積書（粗利が見える版）</h2><p>エクセルです。内訳を入れると、粗利と率、出す見積書までつながります。</p><span class="first">まず：労務単価を自社の数字に</span></div></a>
+<a class="card" href="takeoff.html"><img src="../img/g3.webp" alt="集計ツールの画面" width="96" height="96"><div><div class="no">03</div><h2>数量拾いの自動集計</h2><p>拾ったメモを貼ると、品名ごとにまとまります。ロス5%は m の行にだけのります。</p><span class="first">まず：メモをそのまま貼る</span></div></a>
+<a class="card" id="ai" href="drawing-ai.html"><img src="../img/g4.webp" alt="手順書の表紙" width="96" height="96"><div><div class="no">04</div><h2>図面をAIに読ませて、拾いの下書きを作る手順</h2><p>コピーして使える指示文が10本。AIに任せる所と、人が見る所を分けています。</p><span class="first">まず：指示文1（凡例）だけ試す</span></div></a>
+<a class="card" href="tool-guide.html"><img src="../img/g5.webp" alt="手順書の表紙" width="96" height="96"><div><div class="no">05</div><h2>AIに、自分用の計算ツールを作らせる手順書</h2><p>作る物を4行で書くところから、手計算で確かめるところまで。</p><span class="first">まず：作る物を4行で書く</span></div></a>
+</div>
+<p class="sub">④⑤を紙で読みたい方は PDF もあります：<a href="drawing-ai.pdf">④の PDF</a>／<a href="tool-guide.pdf">⑤の PDF</a></p>
+<p class="note">どれも下書きと確かめのための道具です。最後の判断は、資格を持った方が行ってください。</p>
+<section class="next">
+<h2>拾う時間がない月は、図面1枚を無料で拾ってお返しします</h2>
+<p>2営業日でお返しします。毎月5社まで。拾った数量と、確かめたい点の一覧をお渡しします。</p>
+<a class="btn" href="https://sekisan.link-111.com/">図面1枚、無料で拾ってもらう →</a>
+</section>
+</div></main>
+<footer><div class="wrap">
+<a href="../index.html">トップ</a><a href="../tokusho.html">特定商取引法に基づく表記</a><a href="../privacy.html">プライバシー</a><a href="../contact.html">お問い合わせ</a>
+<div style="margin-top:8px">やすくに（建設・電気×AI）</div>
+</div></footer>
+</body>
+</html>
