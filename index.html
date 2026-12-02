@@ -1,245 +1,426 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AIで仕事の道具を作る、建設・電気の実務者｜yasukuni</title>
-  <meta name="description" content="建設・電気の分野で約15年。屋根の荷重、図面と計算書の確かめ方、仕事で使えるAIの最新を、やったことだけ書いています。仕事に使えるシートはLINEで無料配布中。">
-  <meta property="og:title" content="AIで仕事の道具を作る、建設・電気の実務者｜yasukuni">
-  <meta property="og:description" content="屋根の荷重、図面と計算書の確かめ方、仕事で使えるAIの最新を、やったことだけ書いています。">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-  <style>
-    :root {
-      --navy: #0d1b2e;
-      --navy-2: #13253d;
-      --panel: #172c47;
-      --line: #24405f;
-      --text: #eef2f7;
-      --muted: #a9b6c7;
-      --amber: #f2c94c;
-      --teal: #3fc1b0;
-      --line-green: #06c755;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--navy);
-      color: var(--text);
-      font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      line-height: 1.85;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+<meta charset="utf-8">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>見積と図面に使える道具5点セット｜やすくに（建設・電気×AI）</title>
+<meta name="description" content="スマホで動く電圧降下の計算ツール、粗利が見える工事見積書、数量拾いの自動集計、図面をAIに読ませる指示文など、建設・電気の仕事でそのまま使える5点セットを LINE で無料でお渡しします。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1430; --ink2:#111f42; --line:#2a3d6b; --paper:#f4f1ea; --paper2:#fffdf8;
+  --text:#e9eef3; --mute:#9db0c2; --dark:#1b2733; --yellow:#f5c400; --green:#06c755; --green2:#049a42; --cyan:#7fd3e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:500;line-height:1.85;font-size:16px;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.en{font-family:"Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(13, 27, 46, 0.92);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--line);
-    }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .brand { font-weight: 900; letter-spacing: 0.04em; text-decoration: none; }
-    .brand span { color: var(--amber); }
-    .btn-line-s {
-      background: var(--line-green); color: #fff; text-decoration: none;
-      font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px;
-    }
+/* header */
+.head{position:sticky;top:0;z-index:30;background:rgba(5,12,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:900;font-size:19px;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--green);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;box-shadow:0 5px 0 var(--green2);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(120%);transition:transform .6s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--green2)}
+.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btn-s{padding:8px 18px;font-size:14px;box-shadow:0 3px 0 var(--green2)}
+.btn-l{padding:18px 26px;font-size:18px;width:100%;max-width:440px}
+.btn small{font-weight:500;font-size:12px;opacity:.9}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
 
-    .hero { padding: 56px 0 48px; border-bottom: 1px solid var(--line); }
-    .tag {
-      display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy);
-      background: var(--amber); padding: 2px 12px; border-radius: 4px; margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(26px, 6.4vw, 38px); line-height: 1.45; font-weight: 900; letter-spacing: 0.01em; }
-    h1 em { font-style: normal; color: var(--amber); }
-    .bar { width: 64px; height: 4px; background: var(--amber); margin: 22px 0; border-radius: 2px; }
-    .lead { color: var(--text); font-size: 17px; }
-    .lead small { display: block; color: var(--muted); font-size: 14px; margin-top: 10px; }
+/* hero */
+.hero{position:relative;overflow:hidden;background:#020a2c;min-height:calc(100svh - 60px);display:flex}
+.hero .bg{position:absolute;inset:0;background:url(img/B.webp) center bottom/cover no-repeat;animation:kb 14s ease-out both;transform-origin:60% 80%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,44,.86) 0%,rgba(2,10,44,.72) 46%,rgba(2,10,44,0) 66%,rgba(2,10,44,.55) 100%)}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:34px;padding-bottom:26px;display:flex;flex-direction:column}
+.hero .bottom{margin-top:auto;padding-top:250px}
+.tag{display:inline-block;background:var(--yellow);color:#1c1600;font-weight:700;font-size:13px;padding:5px 12px;border-radius:4px;margin-bottom:18px}
+h1{font-size:clamp(31px,8.6vw,62px);line-height:1.32;font-weight:900;margin:0 0 20px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--yellow)}
+.lead{font-size:16.5px;color:#d5dee7;margin:0 0 26px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:4px;padding:3px 10px;font-size:13px;color:#cfe0ee;background:rgba(18,32,47,.7)}
 
-    .cta { margin-top: 30px; }
-    .btn-line {
-      display: block; text-align: center; text-decoration: none;
-      background: var(--line-green); color: #fff; font-weight: 900; font-size: 18px;
-      padding: 18px 20px; border-radius: 12px;
-      box-shadow: 0 6px 0 #04913e;
-    }
-    .btn-line:active { transform: translateY(3px); box-shadow: 0 3px 0 #04913e; }
-    .cta p { text-align: center; color: var(--muted); font-size: 13px; margin-top: 12px; }
+/* sheets mock */
+.stack{position:relative;height:330px;max-width:420px;margin:0 auto;width:100%}
+.sheet{position:absolute;width:62%;aspect-ratio:210/270;background:var(--paper2);color:var(--dark);border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:12px 12px 10px;font-size:10px;line-height:1.5;border-top:6px solid var(--yellow)}
+.sheet b{display:block;font-size:11.5px;line-height:1.35;margin-bottom:7px;font-weight:900}
+.sheet i{display:block;height:7px;border-radius:2px;background:#dfe5ea;margin:5px 0}
+.sheet .row{display:flex;gap:5px;align-items:center;margin:5px 0}
+.sheet .row u{flex:none;width:9px;height:9px;border:1.5px solid #5d7286;border-radius:2px;text-decoration:none}
+.sheet .row u.on{background:var(--green);border-color:var(--green)}
+.sheet .row i{flex:1;margin:0}
+.sheet .tb{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3px;margin-top:6px}
+.sheet .tb span{height:12px;background:#e7ecf0;border-radius:1px}
+.sheet .tb span.h{background:#12202f}
+.s1{left:0;top:38px;transform:rotate(-9deg);border-top-color:#7fd3e6}
+.s2{left:13%;top:16px;transform:rotate(-3deg);border-top-color:#f2c230}
+.s3{left:26%;top:6px;transform:rotate(3deg);border-top-color:#06c755}
+.s4{left:38%;top:26px;transform:rotate(9deg);border-top-color:#ff8a5c}
+.badge{position:absolute;right:0;bottom:6px;width:98px;height:98px;border-radius:50%;background:var(--yellow);color:#1c1600;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.25;font-size:14px;transform:rotate(8deg);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.badge span{font-family:"Barlow Condensed",sans-serif;font-size:34px;display:block;line-height:1}
 
-    section { padding: 52px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-size: 22px; font-weight: 900; margin-bottom: 20px; padding-left: 14px; border-left: 4px solid var(--amber); line-height: 1.5; }
+/* band */
+.band{background:var(--yellow);color:#1c1600;overflow:hidden;white-space:nowrap;border-block:1px solid #c79c12}
+.band div{display:inline-block;padding:9px 0;animation:mq 34s linear infinite;font-size:15px}
+.band span{margin:0 26px}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-    .profile { display: flex; gap: 20px; align-items: flex-start; }
-    .profile img { width: 104px; height: 138px; object-fit: cover; border-radius: 10px; border: 2px solid var(--line); flex-shrink: 0; }
-    .profile .name { font-weight: 900; font-size: 18px; margin-bottom: 6px; }
-    .profile p + p { margin-top: 10px; }
-    @media (max-width: 480px) { .profile { flex-direction: column; } }
+/* sections */
+section{padding:68px 0}
+.sec-h{display:flex;align-items:flex-end;gap:16px;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.num{font-family:"Barlow Condensed",sans-serif;font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--cyan);font-weight:600}
+.sec-h p{margin:0;color:var(--cyan);font-size:13px}
+h2{margin:2px 0 0;font-size:clamp(23px,5.6vw,32px);line-height:1.4;font-weight:900}
+.light{background:var(--paper);color:var(--dark)}
+.light .sec-h{border-color:#cfc8b8}
+.light .num{-webkit-text-stroke-color:#1d5c75}
+.light .sec-h p{color:#1d5c75}
 
-    .cards { display: grid; gap: 14px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-      padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start;
-    }
-    .num { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: var(--navy); font-weight: 900; display: grid; place-items: center; }
-    .card h3 { font-size: 17px; font-weight: 700; line-height: 1.6; }
-    .card p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.pain{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.pain li{background:var(--ink2);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:6px;padding:16px 18px;font-size:16px}
+.pain li small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
 
-    .gifts { display: grid; gap: 12px; }
-    .gift { background: var(--navy-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-    .gift .k { color: var(--teal); font-weight: 700; font-size: 13px; }
-    .gift .t { font-weight: 700; margin-top: 2px; }
-    .gift .d { color: var(--muted); font-size: 14px; }
-    .note-box { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.gifts{display:grid;gap:18px}
+.gift{background:var(--paper2);border:1px solid #d8d1c0;border-radius:10px;padding:22px 20px;position:relative}
+.gift .no{font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.14em;color:#1d5c75;font-weight:600}
+.gift h3{margin:4px 0 10px;font-size:19.5px;line-height:1.45;font-weight:900}
+.gift p{margin:0 0 12px;font-size:15px}
+.gift dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;border-top:1px dashed #cfc8b8;padding-top:12px}
+.gift dt{font-weight:700;color:#1d5c75;white-space:nowrap}
+.gift dd{margin:0}
+.who{display:inline-block;font-size:12px;font-weight:700;background:#12202f;color:#fff;border-radius:3px;padding:2px 8px;margin-bottom:6px}
 
-    .links { display: grid; gap: 12px; }
-    .link-card { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
-    .link-card .t { font-weight: 700; }
-    .link-card .d { color: var(--muted); font-size: 14px; }
+.steps{display:grid;gap:14px;counter-reset:s;padding:0;margin:0 0 30px;list-style:none}
+.steps li{counter-increment:s;background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:18px 18px 18px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1;color:var(--yellow);font-weight:600}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--mute);font-size:14.5px}
+.center{text-align:center}
+.center .btn{margin-inline:auto}
 
-    footer { padding: 36px 0 48px; color: var(--muted); font-size: 13px; }
-    footer nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; }
-    footer nav a { text-decoration: none; }
-    footer nav a:hover { text-decoration: underline; }
-    footer p + p { margin-top: 6px; }
-  </style>
+.me{display:grid;gap:22px}
+.me .card{background:var(--paper2);border:1px solid #d8d1c0;border-radius:10px;padding:22px 20px}
+.me h3{margin:0 0 4px;font-size:21px;font-weight:900}
+.me ul{margin:12px 0 0;padding-left:1.2em;font-size:15px}
+.me .quote{font-size:17px;font-weight:700;line-height:1.75;border-left:4px solid var(--yellow);padding-left:16px;margin:0}
+
+.next{display:grid;gap:16px}
+.road{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
+.road .k{font-family:"Barlow Condensed",sans-serif;color:var(--yellow);letter-spacing:.14em;font-size:15px;font-weight:600}
+.road h3{margin:2px 0 8px;font-size:19px;font-weight:900;line-height:1.45}
+.road p{margin:0 0 12px;color:#d5dee7;font-size:15px}
+.road a{color:var(--cyan);font-weight:700}
+.road .soon{display:inline-block;font-size:12px;border:1px solid var(--mute);color:var(--mute);border-radius:3px;padding:1px 8px}
+
+details{border-bottom:1px solid #cfc8b8;padding:16px 0}
+summary{font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:30px;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:2px;top:0;color:#1d5c75}
+details[open] summary::after{content:"－"}
+details p{margin:10px 0 0;font-size:15px}
+
+.last{position:relative;text-align:center;background:linear-gradient(rgba(2,10,44,.82),rgba(2,10,44,.9)),url(img/C.webp) center/cover no-repeat}
+.last h2{margin-bottom:14px}
+.last p{color:#d5dee7;margin:0 auto 26px;max-width:30em}
+
+footer{border-top:1px solid var(--line);padding:30px 0 110px;font-size:12.5px;color:var(--mute)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+footer p{margin:6px 0}
+
+/* sticky cta (mobile) */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px 10px;background:rgba(5,12,40,.95);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+.fix.on{transform:none}
+.fix .btn{width:100%;padding:13px 16px;font-size:16px;box-shadow:0 3px 0 var(--green2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.stack .sheet{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s;opacity:0}
+.stack.in .sheet{opacity:1}
+.stack:not(.in) .sheet{transform:translateY(30px) rotate(0)}
+.stack.in .s2{transition-delay:.1s}.stack.in .s3{transition-delay:.2s}.stack.in .s4{transition-delay:.3s}
+
+@media(min-width:860px){
+  body{font-size:17px}
+  .hero{padding:84px 0 92px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr}
+  .stack{height:400px}
+  .pain{grid-template-columns:1fr 1fr}
+  .gifts{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .me{grid-template-columns:1fr 1fr}
+  .next{grid-template-columns:repeat(3,1fr)}
+  .fix{display:none}
+  footer{padding-bottom:40px}
+  section{padding:92px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.stack .sheet{opacity:1!important;transform:none;transition:none}
+  .stack .s1{transform:rotate(-9deg)}.stack .s2{transform:rotate(-3deg)}.stack .s3{transform:rotate(3deg)}.stack .s4{transform:rotate(9deg)}
+  .band div{animation:none}
+  html{scroll-behavior:auto}
+}
+
+.hbadge{position:absolute;right:16px;top:20px;z-index:3;width:92px;height:92px;border-radius:50%;background:var(--yellow);color:#1c1600;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.2;font-size:13px;transform:rotate(8deg);box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.hbadge span{font-family:"Barlow Condensed",sans-serif;font-size:36px;display:block;line-height:.95}
+.btn b{display:block;font-size:12px;font-weight:700;opacity:.95;letter-spacing:.05em}
+.btn-l{flex-direction:column;gap:0;line-height:1.35;padding:14px 26px 16px}
+.worry{display:grid;gap:14px}
+.worry article{background:var(--ink2);border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px}
+.worry .w{display:inline-block;font-family:"Barlow Condensed",sans-serif;letter-spacing:.12em;background:var(--yellow);color:#1c1600;font-weight:600;font-size:14px;padding:1px 10px;border-radius:3px}
+.worry h3{margin:10px 0 6px;font-size:19px;line-height:1.5;font-weight:900}
+.worry p{margin:0;color:#c9d4e6;font-size:15px}
+.worry .to{display:block;margin-top:10px;color:var(--yellow);font-weight:700;font-size:14.5px}
+.xl{border:1px solid #c9d2cc;border-radius:6px;overflow:hidden;margin:0 0 16px;background:#fff;font-size:11.5px;line-height:1.5;box-shadow:0 6px 16px rgba(20,30,50,.12)}
+.xl.shot{border-radius:8px}.xl.shot img{width:100%;height:auto;display:block}
+.xl .bar{background:#1d6f42;color:#fff;font-weight:700;padding:4px 10px;font-size:11px;display:flex;justify-content:space-between}
+.xl table{width:100%;border-collapse:collapse}
+.xl th,.xl td{border:1px solid #dfe5e1;padding:3px 7px;text-align:left;white-space:nowrap}
+.xl th{background:#eef3ef;font-weight:700;color:#33473b}
+.xl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.xl td.in{background:#fff8d6}
+.xl td.out{background:#e4f5ea;font-weight:700}
+.xl .doc{padding:9px 11px;font-size:12px;background:#fbfbf8}
+.xl .doc p{margin:0 0 5px;border-left:3px solid #f5c400;padding-left:8px}
+.gift .new{position:absolute;right:14px;top:14px;font-family:"Barlow Condensed",sans-serif;background:#e8452c;color:#fff;font-size:13px;letter-spacing:.1em;padding:0 9px;border-radius:3px}
+.pic{border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.pic img{width:100%;height:auto;animation:kb 12s ease-out both}
+.road.big{padding:0;overflow:hidden}
+.road.big .in{padding:20px}
+#op{position:fixed;inset:0;z-index:99;background:#020a2c;display:grid;place-items:center;transition:opacity .45s,visibility .45s}
+#op.off{opacity:0;visibility:hidden}
+#op div{font-weight:900;font-size:26px;letter-spacing:.06em;position:relative;padding-bottom:12px}
+#op div i{color:var(--yellow);font-style:normal}
+#op div::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--yellow);transform-origin:left;animation:ln .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes ln{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(min-width:860px){
+  .gifts{grid-template-columns:repeat(3,1fr)}
+  .hero{min-height:680px}
+  .hero .bg{background:url(img/A.webp) right center/cover no-repeat;transform-origin:75% 60%}
+  .hero::after{background:linear-gradient(90deg,rgba(2,10,44,.95) 0%,rgba(2,10,44,.86) 40%,rgba(2,10,44,0) 64%)}
+  .hero .wrap{justify-content:center;padding-top:60px;padding-bottom:60px}
+  .hero .bottom{margin-top:0;padding-top:0}
+  .hero .txt{max-width:500px}.hero .lead{max-width:440px}
+  .hbadge{right:auto;left:calc(50% + 20px);top:70px;width:118px;height:118px;font-size:15px}
+  .hbadge span{font-size:46px}
+  .worry{grid-template-columns:repeat(3,1fr)}
+  .next{grid-template-columns:1.25fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.hero .bg,.pic img{animation:none}#op{display:none}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="#top">yasukuni<span>.</span></a>
-      <a class="btn-line-s" href="https://line.me/R/ti/p/%40911gqibe">LINEで受け取る</a>
+<div id="op" aria-hidden="true"><div>yasukuni<i>.</i></div></div>
+
+<header class="head"><div class="wrap">
+  <a class="logo" href="#top">yasukuni<span>.</span></a>
+  <a class="btn btn-s" href="https://line.me/R/ti/p/%40911gqibe">LINEで受け取る</a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="hbadge" aria-hidden="true"><div><span>5</span>点セット<br>無料</div></div>
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag">建設・電気の会社の方へ</span>
+      <h1>その見積、<br><em>粗利まで見えて</em><br>いますか。</h1>
+      <p class="lead">粗利が出る工事見積書、スマホで動く電圧降下の計算、数量拾いの自動集計、図面をAIに読ませる指示文。現場15年の実務者が AI と作った道具を、LINE でお渡しします。</p>
     </div>
-  </header>
+    <div class="bottom">
+      <a class="btn btn-l" href="https://line.me/R/ti/p/%40911gqibe"><b>＼ 1分で届く・無料 ／</b>LINEで5点セットを受け取る</a>
+      <p class="note">友だち追加のあいさつで届きます。いつでも解除できます。</p>
+    </div>
+  </div>
+</div>
 
-  <main id="top">
-    <div class="hero">
-      <div class="wrap">
-        <span class="tag">建設・電気 × AI</span>
-        <h1>AIで<em>仕事の道具</em>を作る、<br>建設・電気の実務者。</h1>
-        <div class="bar"></div>
-        <p class="lead">
-          屋根の荷重、図面と計算書の確かめ方、仕事で使えるAIの最新を、やったことだけ書いています。
-          <small>道具が出すのは一次判定や下書きまで。最後に判断するのは、資格を持った人です。</small>
-        </p>
-        <div class="cta">
-          <a class="btn-line" href="https://line.me/R/ti/p/%40911gqibe">LINEで無料のシートを受け取る</a>
-          <p>友だち追加のあいさつで届きます（登録・受け取りは無料）</p>
-        </div>
+<div class="band" aria-hidden="true"><div class="en">
+  <span>ESTIMATE</span><span>粗利が見える見積書</span><span>VOLTAGE DROP</span><span>スマホで動く計算ツール</span><span>TAKE-OFF</span><span>拾いがそのまま明細に</span><span>AI × 現場</span><span>図面を読ませる指示文10本</span><span>最後に判断するのは資格を持った人</span>
+  <span>ESTIMATE</span><span>粗利が見える見積書</span><span>VOLTAGE DROP</span><span>スマホで動く計算ツール</span><span>TAKE-OFF</span><span>拾いがそのまま明細に</span><span>AI × 現場</span><span>図面を読ませる指示文10本</span><span>最後に判断するのは資格を持った人</span>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">01</div><div><p class="en">Scene</p><h2>こんな夜、ありませんか</h2></div></div>
+    <div class="worry">
+      <article class="rv"><span class="w">お悩み 1</span><h3>見積を出したのに、いくら残るのか自分でも分からない。</h3><p>材料と手間は入れた。でも法定福利費と経費を引いたら、粗利がいくらなのか。</p><span class="to">→ 粗利が見える工事見積書</span></article>
+      <article class="rv"><span class="w">お悩み 2</span><h3>電圧降下の計算、毎回、本と電卓を出している。</h3><p>距離と電流は分かっている。太さを1つ上げるかどうか、すぐ知りたいだけ。</p><span class="to">→ 電圧降下とケーブル太さの計算ツール</span></article>
+      <article class="rv"><span class="w">お悩み 3</span><h3>図面から拾った数量を、見積に打ち直している。</h3><p>拾いのメモと見積書が別々で、写すたびに数字がずれる。締切は明日。</p><span class="to">→ 数量拾いの自動集計ツール</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="gift">
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">02</div><div><p class="en">What you get</p><h2>受け取れる5つ</h2></div></div>
+    <div class="gifts">
+      <article class="gift rv">
+        <div class="xl shot"><img src="img/g1.webp" alt="電圧降下の計算ツールの画面" width="780" height="600" loading="lazy"></div>
+        <span class="who">設計・施工管理の方</span>
+        <div class="no">TOOL 01</div>
+        <h3>電圧降下とケーブル太さの計算ツール</h3>
+        <p>配線の方式、こう長、電流を入れると、電圧降下・判定・必要な太さがその場で出ます。アプリは要りません。スマホで開くだけで使えます。</p>
+        <dl><dt>形</dt><dd>スマホとPCで動く道具</dd><dt>使う時</dt><dd>幹線と分岐の太さを決めるとき</dd></dl>
+      </article>
+      <article class="gift rv">
+        <div class="xl shot"><img src="img/g2.webp" alt="原価と粗利のシートの画面" width="780" height="600" loading="lazy"></div>
+        <span class="who">見積を出す方・経営者の方</span>
+        <div class="no">EXCEL 02</div>
+        <h3>工事見積書（粗利が見える版）</h3>
+        <p>原価を入れて、お客様に出す金額を決めると、粗利と粗利率が出ます。明細つきのお客様用の見積書も、同じファイルで同時にできます。</p>
+        <dl><dt>形</dt><dd>エクセル（設定・内訳・原価と粗利・見積書）</dd><dt>使う時</dt><dd>見積を出す前に、残る金額を確かめる</dd></dl>
+      </article>
+      <article class="gift rv">
+        <div class="xl shot"><img src="img/g3.webp" alt="数量拾いの集計ツールの画面" width="780" height="600" loading="lazy"></div>
+        <span class="who">積算・見積の担当の方</span>
+        <div class="no">TOOL 03</div>
+        <h3>数量拾いの自動集計ツール</h3>
+        <p>図面から拾ったメモを貼ると、同じ品名と規格を1行にまとめて、ロスを足した見積の数量にします。結果はそのまま見積書に貼れます。</p>
+        <dl><dt>形</dt><dd>スマホとPCで動く道具</dd><dt>使う時</dt><dd>拾いが終わって、見積に入れる前</dd></dl>
+      </article>
+      <article class="gift rv">
+        <div class="xl shot"><img src="img/g4.webp" alt="指示文とコピーのボタンの画面" width="780" height="600" loading="lazy"></div>
+        <span class="who">AIを仕事で試したい方</span>
+        <div class="no">GUIDE 04</div>
+        <h3>図面をAIに読ませて、拾いの下書きを作る手順</h3>
+        <p>凡例の読み取り、個数の拾い、自分の拾いとの照らし合わせ、質疑の洗い出し。図面と一緒に貼るだけの指示文が10本入っています。ボタン1つでコピーできます。</p>
+        <dl><dt>形</dt><dd>読み物と、コピーして使う指示文10本</dd><dt>使う時</dt><dd>拾いの前と、出す前の見直し</dd></dl>
+      </article>
+      <article class="gift rv">
+        <div class="xl shot"><img src="img/g5.webp" alt="手順書の表紙の画面" width="780" height="600" loading="lazy"></div>
+        <span class="who">自分の道具を作りたい方</span>
+        <div class="no">GUIDE 05</div>
+        <h3>AIに、自分用の計算ツールを作らせる手順書</h3>
+        <p>プログラムを書かずに、ブラウザで動く計算の道具を作る手順です。TOOL 01 と 03 は、この手順で作りました。式の渡し方と、確かめ方まで書いてあります。</p>
+        <dl><dt>形</dt><dd>読み物と、コピーして使う指示文3本</dd><dt>使う時</dt><dd>毎回やっている計算を、道具にしたいとき</dd></dl>
+      </article>
+    </div>
+    <p class="note" style="color:#5d6b78">どれも、一次判定や下書きのための道具です。構造・電気の最後の判断は、資格を持った人が行ってください。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">03</div><div><p class="en">How it works</p><h2>受け取りは1分です</h2></div></div>
+    <ol class="steps">
+      <li class="rv"><b>ボタンを押す</b><span>LINE が開きます。</span></li>
+      <li class="rv"><b>友だち追加する</b><span>名前や会社名の入力はありません。</span></li>
+      <li class="rv"><b>あいさつで5つ届く</b><span>今の仕事に近い1つから開いてください。</span></li>
+    </ol>
+    <div class="center rv"><a class="btn btn-l" href="https://line.me/R/ti/p/%40911gqibe"><b>＼ 1分で届く・無料 ／</b>LINEで5点セットを受け取る</a></div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">04</div><div><p class="en">Who made it</p><h2>作っている人</h2></div></div>
+    <div class="me">
+      <div class="card rv">
+        <h3>やすくに</h3>
+        <div style="font-size:14px;color:#5d6b78">建設・電気15年 × AI</div>
+        <ul>
+          <li>1級電気工事施工管理技士・1級建築施工管理技士</li>
+          <li>太陽光発電所の電気設計、高圧受電設備まわりの実務</li>
+          <li>積算と図面の道具を、AIと一緒に自分で作っています</li>
+        </ul>
+      </div>
+      <div class="rv">
+        <p class="quote">現場では「AIは嘘も間違いも多いから使えない」と言われました。試してみると、半分は当たっていて、半分は違いました。</p>
+        <p style="font-size:15px;margin:14px 0 0">だから、計算は道具に任せて、確かめる所は人が見る形にしています。配る道具は、自分の見積と設計のやり方を、AI と一緒にそのまま使える形にしたものです。</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <section>
-      <div class="wrap">
-        <h2>書いている人</h2>
-        <div class="profile">
-          <img src="assets/yasukuni-profile.jpg" alt="yasukuni のイラスト">
-          <div>
-            <p class="name">yasukuni</p>
-            <p>電気工事・建設の分野で約15年。太陽光発電所の電気設計や、高圧受電設備まわりの実務をしてきました。構造の専門家ではありません。</p>
-            <p>AI（Claude）と一緒に、仕事で使う計算や図面の道具を作っています。うまくいったことも、できなかったことも、そのまま書きます。</p>
-          </div>
+<section>
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">05</div><div><p class="en">Next</p><h2>拾う時間がない月は、こちらで</h2></div></div>
+    <div class="next">
+      <div class="road big rv">
+        <div class="pic" style="margin:0;border:0;border-radius:0"><img src="img/C.webp" alt="配線を色ペンでなぞって数量を拾っている太陽光発電所の配置図の絵" width="1509" height="1007" loading="lazy"></div>
+        <div class="in">
+          <div class="k">STEP A</div>
+          <h3>図面1枚、無料で拾ってお返しします</h3>
+          <p>太陽光・蓄電所・電気設備の図面を1枚。2営業日でお返しします。毎月5社までです。</p>
+          <a href="https://sekisan.link-111.com/">申し込みと見本を見る →</a>
         </div>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>ここで書いていること</h2>
-        <div class="cards">
-          <div class="card">
-            <div class="num">1</div>
-            <div>
-              <h3>AIの新しい機能を、建設の仕事に当てはめると</h3>
-              <p>発表された内容と、自分の仕事のどの場面で使えそうかを分けて書きます。</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="num">2</div>
-            <div>
-              <h3>計算・図面・書類で、AIに任せるところと人が見るところ</h3>
-              <p>屋根の荷重、構造計算書と概要書、見積の積み方など、実務の手順です。</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="num">3</div>
-            <div>
-              <h3>AIと作った道具の、できることとできないこと</h3>
-              <p>屋根に太陽光を載せられるかの一次判定や、基礎の図面と計算書を出す道具の話です。</p>
-            </div>
-          </div>
-        </div>
+      <div class="road rv">
+        <div class="k">STEP B</div>
+        <h3>人手が足りない月だけ、積算を外に</h3>
+        <p>数量拾いから見積内訳書まで。1件ごとの定額で、低圧は4万円（税別）からです。</p>
+        <a href="https://sekisan.link-111.com/">料金表を見る →</a>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>LINEで受け取れる無料のシート</h2>
-        <div class="gifts">
-          <div class="gift">
-            <div class="k">A</div>
-            <div class="t">AIに任せる工程・任せない工程 仕分けシート</div>
-            <div class="d">仕事の工程を、AIに任せるところと人が見るところに分ける表です。</div>
-          </div>
-          <div class="gift">
-            <div class="k">B</div>
-            <div class="t">AIサブスク見直しシート</div>
-            <div class="d">契約しているAIと、それで片づいた仕事を並べて見直すための表です。</div>
-          </div>
-          <div class="gift">
-            <div class="k">C</div>
-            <div class="t">AIに計算を任せるときの3段階プロンプト</div>
-            <div class="d">条件の書き出し、計算、自分で確かめる、の3段階に分けたプロンプトです。</div>
-          </div>
-          <div class="gift">
-            <div class="k">建設</div>
-            <div class="t">屋根置き太陽光 荷重表の書き写しシート（一次判定の下準備）</div>
-            <div class="d">荷重表の数字と、パネル・架台・雪と風の条件を書き写すためのシートです。</div>
-          </div>
-        </div>
-        <p class="note-box">4つとも、LINEの友だち追加のあいさつで届きます。いつでもブロックや配信の停止ができます。</p>
-        <div class="cta">
-          <a class="btn-line" href="https://line.me/R/ti/p/%40911gqibe">LINEで受け取る（無料）</a>
-        </div>
+      <div class="road rv">
+        <div class="k">STEP C</div>
+        <h3>屋根荷重検討ツール <span class="soon">準備中</span></h3>
+        <p>書き写しシートの続きを、画面で一次判定まで進める道具です。使えるようになったら LINE でお知らせします。</p>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>記事とSNS</h2>
-        <div class="links">
-          <a class="link-card" href="https://note.com/yasukuni1004">
-            <div class="t">note（記事）</div>
-            <div class="d">屋根の荷重チェックや、図面と計算書の確かめ方をくわしく書いています。</div>
-          </a>
-          <a class="link-card" href="https://www.instagram.com/ai_income_jp/">
-            <div class="t">Instagram：@ai_income_jp</div>
-            <div class="d">保存して見返せる形のまとめです。</div>
-          </a>
-          <a class="link-card" href="https://www.threads.com/@ai_income_jp">
-            <div class="t">Threads：@ai_income_jp</div>
-            <div class="d">返信で話しかけてもらえるとうれしいです。</div>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <nav>
-        <a href="tokusho.html">特定商取引法に基づく表記</a>
-        <a href="privacy.html">プライバシーポリシー</a>
-        <a href="contact.html">お問い合わせ</a>
-      </nav>
-      <p>※このページの内容は、収入や成果を約束するものではありません。</p>
-      <p>※構造・電気の最終的な判断は、資格を持った専門家に確認してください。</p>
-      <p>© 2026 yasukuni</p>
     </div>
-  </footer>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="sec-h rv"><div class="num">06</div><div><p class="en">Q &amp; A</p><h2>よくある質問</h2></div></div>
+    <details class="rv"><summary>本当に無料ですか。</summary><p>無料です。登録も受け取りもお金はかかりません。カードの登録もありません。</p></details>
+    <details class="rv"><summary>自分の会社用に直してよいですか。</summary><p>直して使ってください。率や単価は、会社ごとの数字に入れ替える前提で作っています。GUIDE 05 には、自分で道具を作り直す手順も書いてあります。そのまま人に売ることだけはご遠慮ください。</p></details>
+    <details class="rv"><summary>登録すると、営業の連絡が来ますか。</summary><p>電話はしません。LINE で、道具の使い方と、AIを仕事で試した記録を送ります。合わなければ、ブロックでいつでも止められます。</p></details>
+    <details class="rv"><summary>計算の結果を、そのまま提出に使えますか。</summary><p>下書きと確かめのための道具です。式はシートに書いてありますので、前提が現場と合っているかを見たうえで、最後の判断は資格を持った人が行ってください。</p></details>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap rv">
+    <h2>次の見積の前に、<br>1つだけ開いてみてください。</h2>
+    <p>5つ全部でなくて大丈夫です。今の仕事に近いものから使えます。</p>
+    <a class="btn btn-l" href="https://line.me/R/ti/p/%40911gqibe"><b>＼ 1分で届く・無料 ／</b>LINEで5点セットを受け取る</a>
+    <p class="note">いつでも解除できます</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <nav>
+    <a href="https://note.com/yasukuni1004">note</a>
+    <a href="https://www.instagram.com/yasukuni1004/">Instagram</a>
+    <a href="https://www.threads.com/@ai_income_jp">Threads</a>
+    <a href="https://sekisan.link-111.com/">積算のご依頼（株式会社Link）</a>
+    <a href="tokusho.html">特定商取引法に基づく表記</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="contact.html">お問い合わせ</a>
+  </nav>
+  <p>このページは、収入や成果を保証するものではありません。</p>
+  <p>構造・電気の最後の判断は、有資格者に確認してください。</p>
+  <p>© yasukuni</p>
+</div></footer>
+
+<div class="fix" id="fix"><a class="btn" href="https://line.me/R/ti/p/%40911gqibe">LINEで5点セットを受け取る<small>（無料・1分）</small></a></div>
+
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var op=document.getElementById('op'),seen=false;
+  try{seen=sessionStorage.getItem('op')==='1';sessionStorage.setItem('op','1')}catch(e){}
+  if(seen||rm){op.classList.add('off')}else{setTimeout(function(){op.classList.add('off')},1200)}
+  var els=document.querySelectorAll('.rv');
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+  var fix=document.getElementById('fix'),last=document.querySelector('.last');
+  function on(){var y=window.scrollY||0;var r=last.getBoundingClientRect();fix.classList.toggle('on',y>520&&r.top>window.innerHeight-80)}
+  window.addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
 </body>
 </html>
