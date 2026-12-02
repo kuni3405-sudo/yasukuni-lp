@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数量拾いの自動集計ツール</title><style>:root{--ink:#0a1430;--ink2:#111f42;--line:#2a3d6b;--paper:#f5f3ee;--y:#f5c400;--g:#1d6f42;--t:#1b2733}
+*{box-sizing:border-box}body{margin:0;font-family:"Yu Gothic","游ゴシック","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:var(--paper);color:var(--t);line-height:1.7;font-size:15px}
+header{background:var(--ink);color:#fff;padding:16px 16px 14px;border-bottom:4px solid var(--y)}
+header small{color:var(--y);font-weight:700;letter-spacing:.08em}
+h1{margin:2px 0 4px;font-size:20px;line-height:1.4}
+header p{margin:0;font-size:13px;color:#c9d4e6}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #d8d1c0;border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px;border-left:5px solid var(--y);padding-left:9px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{border:1px solid #d5dbd6;padding:5px 6px;text-align:center;white-space:nowrap}
+th{background:#eef3ef;font-size:12.5px}
+td input,td select{width:100%;min-width:64px;border:1px solid #c8c2b0;border-radius:4px;padding:9px 6px;font-size:16px;background:#fff8d6;min-height:44px;font-family:inherit}
+td.o{background:#e4f5ea;font-weight:700;font-variant-numeric:tabular-nums}
+td.ng{background:#fde3df;color:#b3261e;font-weight:700}td.ok{background:#e4f5ea;color:#12612f;font-weight:700}
+button{font-family:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:12px 16px;min-height:46px;cursor:pointer;background:var(--ink);color:#fff}
+button.sub{background:#e9e4d6;color:var(--t)}button.del{background:transparent;color:#b3261e;padding:6px 10px;min-height:0;font-size:13px}.how{display:grid;gap:6px;margin:0 0 4px;padding:0;list-style:none;counter-reset:h}.how li{counter-increment:h;padding-left:34px;position:relative;font-size:14.5px}.how li::before{content:counter(h);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#f5c400;color:#1c1600;font-weight:700;text-align:center;line-height:24px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:13px;color:#4c5a68}.note li{margin-bottom:4px}
+.msg{font-size:13px;color:#12612f;min-height:1.4em;margin-top:6px}
+textarea{width:100%;min-height:170px;border:1px solid #c8c2b0;border-radius:6px;padding:10px;font-size:16px;line-height:1.6;font-family:inherit;background:#fff8d6}
+footer{font-size:12px;color:#5d6b78;text-align:center;padding:10px 16px 26px}
+
+@media(max-width:700px){
+ table{min-width:0}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;border:1px solid #d5dbd6;border-radius:8px;padding:10px;margin-bottom:10px;background:#fbfaf6}
+ tbody td{border:0;padding:0;text-align:left;white-space:normal;display:block;background:transparent}
+ tbody td::before{content:attr(data-l);display:block;font-size:11.5px;color:#4c5a68;font-weight:700}
+ tbody td.o,tbody td.ok,tbody td.ng,tbody td.j{border-radius:4px;padding:5px 8px;font-size:16px;min-height:52px}
+ tbody td.o{background:#e4f5ea}
+ tbody td:has(.del){grid-column:1/-1;text-align:right}
+}</style></head><body>
+<header><small>TOOL 03</small><h1>数量拾いの自動集計ツール</h1><p>拾ったメモを貼ると、同じ品名と規格をまとめて、ロスを足した見積の数量にします。</p></header>
+<main>
+<div class="card"><h2>使い方</h2><ol class="how"><li>拾ったメモを、下の黄色い欄に貼ります（まず「例を入れてみる」で動きを見られます）。</li><li>「集計する」を押すと、同じ品名と規格が1行にまとまります。</li><li>「結果をコピー」で、見積書やエクセルに貼れます。</li></ol></div>
+<div class="card"><h2>1. 拾ったメモを貼る</h2>
+<p class="note" style="margin:0 0 8px">1行に「品名・規格・数量・単位」の順で書きます。区切りはタブ・カンマ・全角や半角の空白のどれでも大丈夫です。エクセルの4列をそのまま貼れます。</p>
+<textarea id="src" placeholder="CVケーブル 5.5sq-3C 42 m&#10;CVケーブル 5.5sq-3C 18.5 m&#10;PF管 22 30 m"></textarea>
+<div class="btns"><button id="run">集計する</button><button class="sub" id="ex">例を入れてみる</button><button class="sub" id="cl">消す</button><label style="font-size:14px;align-self:center">ロス率 <input id="loss" type="number" inputmode="decimal" value="5" style="width:64px;padding:6px;border:1px solid #c8c2b0;border-radius:4px;background:#fff8d6;font-size:15px"> %（m の行に入ります。行ごとに直せます）</label>
+<label style="font-size:14px;align-self:center"><input type="checkbox" id="ceil" checked> 見積の数量は切り上げる</label></div><div class="msg" id="msg"></div></div>
+<div class="card"><h2>2. まとまった結果</h2><div class="scroll"><table id="t"><thead><tr><th>品名</th><th>規格</th><th>拾った回数</th><th>図面の数量</th><th>ロス率(%)</th><th>見積の数量</th><th>単位</th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button class="sub" id="copy">結果をコピー（見積書に貼れます）</button></div>
+<p class="note" id="bad" style="color:#b3261e"></p></div>
+<div class="card"><h2>使うときの注意</h2><ul class="note">
+<li>品名・規格・単位の3つが同じ行をまとめます。「5.5sq」と「5.5SQ」、全角と半角の違いは同じものとして扱います。</li>
+<li>読めなかった行は、結果の下に赤字で出します。数量が数字になっているかを見てください。</li>
+<li>ロス率は、単位が m の行にだけ入ります（本・基・個などは 0%）。入っている 5% は仮の数字なので、会社や工種に合わせて直してください。</li>
+<li>貼った中身は、このページの外には送られません。</li></ul></div>
+</main><footer>やすくに（建設・電気15年 × AI）｜このツールは AI と一緒に作りました。</footer>
+<script>
+function norm(s){return s.replace(/[！-～]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)}).replace(/　/g,' ').trim()}
+function parse(text){var rows=[],bad=[];text.split(/\r?\n/).forEach(function(raw,idx){var l=norm(raw);if(!l)return;
+ var p=l.indexOf('\t')>=0?l.split('\t'):(l.indexOf(',')>=0?l.split(','):l.split(/\s+/));p=p.map(function(x){return x.trim()}).filter(function(x){return x!==''});
+ if(p.length<3){bad.push((idx+1)+'行目：'+raw);return}
+ var unit='',qi=p.length-1;if(isNaN(parseFloat(p[qi]))||!/^[-+]?[\d.,]+$/.test(p[qi])){unit=p[qi];qi--}
+ var q=parseFloat(String(p[qi]).replace(/,/g,''));if(!(qi>=1)||isNaN(q)||!/^[-+]?[\d.]+$/.test(String(p[qi]).replace(/,/g,''))){bad.push((idx+1)+'行目：'+raw);return}
+ var name=p[0],spec=p.slice(1,qi).join(' ');rows.push({name:name,spec:spec,q:q,unit:unit})});return{rows:rows,bad:bad}}
+function agg(rows){var m={},order=[];rows.forEach(function(r){var k=[r.name,r.spec,r.unit].join('|').toLowerCase();if(!m[k]){m[k]={name:r.name,spec:r.spec,unit:r.unit,q:0,n:0};order.push(k)}m[k].q+=r.q;m[k].n++});return order.map(function(k){return m[k]})}
+function est(q,loss,ceil){var v=q*(1+loss/100);v=Math.round(v*1000)/1000;return ceil?Math.ceil(v-1e-9):Math.round(v*10)/10}
+var tb=document.querySelector('#t tbody');
+function fmt(x){return (Math.round(x*100)/100).toString()}
+function draw(){var r=parse(document.getElementById('src').value),a=agg(r.rows),L=+document.getElementById('loss').value||0;
+ tb.innerHTML='';a.forEach(function(x){var tr=document.createElement('tr');tr.dataset.q=x.q;
+  tr.innerHTML='<td style="text-align:left">'+esc(x.name)+'</td><td style="text-align:left">'+esc(x.spec)+'</td><td>'+x.n+'</td><td class="o">'+fmt(x.q)+'</td><td><input class="ls" type="number" inputmode="decimal" value="'+(/^(m|メートル|km)$/i.test(x.unit)?L:0)+'" style="min-width:60px"></td><td class="o es"></td><td>'+esc(x.unit)+'</td>';tb.appendChild(tr);re(tr)});
+ document.getElementById('bad').textContent=r.bad.length?('読めなかった行：'+r.bad.join(' ／ ')):'';
+ document.getElementById('msg').textContent=r.rows.length+'行を読み、'+a.length+'品目にまとめました。'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function re(tr){tr.querySelector('.es').textContent=est(+tr.dataset.q,+tr.querySelector('.ls').value||0,document.getElementById('ceil').checked)}
+tb.addEventListener('input',function(e){re(e.target.closest('tr'))});
+document.getElementById('ceil').onchange=function(){[].forEach.call(tb.rows,re)};
+document.getElementById('run').onclick=function(){draw();document.getElementById('t').scrollIntoView({behavior:'smooth',block:'start'})};document.getElementById('cl').onclick=function(){document.getElementById('src').value='';tb.innerHTML='';document.getElementById('msg').textContent='';document.getElementById('bad').textContent=''};
+document.getElementById('ex').onclick=function(){document.getElementById('src').value='CVケーブル 5.5sq-3C 42 m\nCVケーブル 5.5sq-3C 18.5 m\nCVケーブル 14sq-3C 63 m\nＰＦ管 22 30 m\nPF管 22 12 m\n接地棒 14φ×1500 6 本\nハンドホール 600×600×600 2 基\nCVケーブル 5.5SQ-3C 7 m';draw()};
+document.getElementById('copy').onclick=function(){var s=['品名\t規格\t図面の数量\tロス率%\t見積の数量\t単位'].concat([].map.call(tb.rows,function(tr){var c=tr.cells;return[c[0].textContent,c[1].textContent,c[3].textContent,tr.querySelector('.ls').value,c[5].textContent,c[6].textContent].join('\t')})).join('\n');
+ var m=document.getElementById('msg');try{navigator.clipboard.writeText(s).then(function(){m.textContent='コピーしました。見積書に貼り付けてください。'},function(){m.textContent='コピーできませんでした。表を選んでコピーしてください。'})}catch(e){m.textContent='コピーできませんでした。表を選んでコピーしてください。'}};
+window.__parse=parse;window.__agg=agg;window.__est=est;
+
+(function(){function lab(){var h=[].map.call(document.querySelectorAll('#t thead th'),function(x){return x.textContent.replace(/\s+/g,' ')});[].forEach.call(document.querySelectorAll('#t tbody tr'),function(tr){[].forEach.call(tr.cells,function(td,i){if(h[i])td.setAttribute('data-l',h[i])})})}
+lab();new MutationObserver(lab).observe(document.querySelector('#t tbody'),{childList:true})})();
+</script></body></html>

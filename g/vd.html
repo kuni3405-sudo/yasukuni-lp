@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電圧降下とケーブル太さの計算ツール</title><style>:root{--ink:#0a1430;--ink2:#111f42;--line:#2a3d6b;--paper:#f5f3ee;--y:#f5c400;--g:#1d6f42;--t:#1b2733}
+*{box-sizing:border-box}body{margin:0;font-family:"Yu Gothic","游ゴシック","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:var(--paper);color:var(--t);line-height:1.7;font-size:15px}
+header{background:var(--ink);color:#fff;padding:16px 16px 14px;border-bottom:4px solid var(--y)}
+header small{color:var(--y);font-weight:700;letter-spacing:.08em}
+h1{margin:2px 0 4px;font-size:20px;line-height:1.4}
+header p{margin:0;font-size:13px;color:#c9d4e6}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #d8d1c0;border-radius:10px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px;border-left:5px solid var(--y);padding-left:9px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{border:1px solid #d5dbd6;padding:5px 6px;text-align:center;white-space:nowrap}
+th{background:#eef3ef;font-size:12.5px}
+td input,td select{width:100%;min-width:64px;border:1px solid #c8c2b0;border-radius:4px;padding:9px 6px;font-size:16px;background:#fff8d6;min-height:44px;font-family:inherit}
+td.o{background:#e4f5ea;font-weight:700;font-variant-numeric:tabular-nums}
+td.ng{background:#fde3df;color:#b3261e;font-weight:700}td.ok{background:#e4f5ea;color:#12612f;font-weight:700}
+button{font-family:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:12px 16px;min-height:46px;cursor:pointer;background:var(--ink);color:#fff}
+button.sub{background:#e9e4d6;color:var(--t)}button.del{background:transparent;color:#b3261e;padding:6px 10px;min-height:0;font-size:13px}.how{display:grid;gap:6px;margin:0 0 4px;padding:0;list-style:none;counter-reset:h}.how li{counter-increment:h;padding-left:34px;position:relative;font-size:14.5px}.how li::before{content:counter(h);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#f5c400;color:#1c1600;font-weight:700;text-align:center;line-height:24px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:13px;color:#4c5a68}.note li{margin-bottom:4px}
+.msg{font-size:13px;color:#12612f;min-height:1.4em;margin-top:6px}
+textarea{width:100%;min-height:170px;border:1px solid #c8c2b0;border-radius:6px;padding:10px;font-size:16px;line-height:1.6;font-family:inherit;background:#fff8d6}
+footer{font-size:12px;color:#5d6b78;text-align:center;padding:10px 16px 26px}
+
+@media(max-width:700px){
+ table{min-width:0}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;border:1px solid #d5dbd6;border-radius:8px;padding:10px;margin-bottom:10px;background:#fbfaf6}
+ tbody td{border:0;padding:0;text-align:left;white-space:normal;display:block;background:transparent}
+ tbody td::before{content:attr(data-l);display:block;font-size:11.5px;color:#4c5a68;font-weight:700}
+ tbody td.o,tbody td.ok,tbody td.ng,tbody td.j{border-radius:4px;padding:5px 8px;font-size:16px;min-height:52px}
+ tbody td.o{background:#e4f5ea}
+ tbody td:has(.del){grid-column:1/-1;text-align:right}
+}</style></head><body>
+<header><small>TOOL 01</small><h1>電圧降下とケーブル太さの計算ツール</h1><p>黄色の所に入れると、電圧降下・判定・必要な太さが出ます。スマホでもそのまま使えます。</p></header>
+<main>
+<div class="card"><h2>使い方</h2><ol class="how"><li>配線の方式を選び、こう長（片道の長さ）と電流を入れます。</li><li>太さを選ぶと、電圧降下と判定がすぐ出ます。</li><li>「太さを上げる」と出たら、右の「必要な太さ」を目安に選び直します。</li></ol></div>
+<div class="card"><h2>回路を入れる</h2><div class="scroll"><table id="t"><thead><tr>
+<th>回路名</th><th>配線の方式</th><th>基準の電圧<br>(V)</th><th>こう長・片道<br>(m)</th><th>電流<br>(A)</th><th>太さ<br>(mm²)</th><th>許容<br>(%)</th>
+<th>電圧降下<br>(V)</th><th>降下率<br>(%)</th><th>判定</th><th>必要な太さ<br>(mm²以上)</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="btns"><button id="add">＋ 回路を足す</button><button class="sub" id="copy">結果をコピー（エクセルに貼れます）</button><button class="sub" id="clr">全部消す</button></div><div class="msg" id="msg"></div></div>
+<div class="card"><h2>計算の式と、使うときの注意</h2>
+<p style="margin:0 0 6px"><b>電圧降下 e（V）＝ K × こう長 L（m）× 電流 I（A）÷（1000 × 太さ A〔mm²〕）</b></p>
+<ul class="note">
+<li>K は配線の方式で決まります。単相2線・直流2線＝35.6／三相3線＝30.8／単相3線・三相4線＝17.8（電圧線と中性線の間）。内線規程の簡略式です。</li>
+<li>銅の電線で、力率やリアクタンスを見ない簡略の式です。太い幹線、長い距離、力率の低い負荷では、インピーダンスを使う式で確かめてください。</li>
+<li>許容（%）は最初 2% にしてあります。こう長が長いときの緩和など、内線規程（1310節）と発注者の仕様に合わせて直してください。</li>
+<li>「必要な太さ」は電圧降下だけで見た値です。<b>許容電流と遮断器との組み合わせは、別に確かめてください。</b></li>
+<li>下書きと確かめのための道具です。最後の判断は、資格を持った人が行ってください。</li></ul></div>
+</main><footer>やすくに（建設・電気15年 × AI）｜このツールは AI と一緒に作りました。作り方は「AIに自分用の計算ツールを作らせる手順書」に書いています。</footer>
+<script>
+var K={"単相2線":35.6,"直流2線":35.6,"三相3線":30.8,"単相3線":17.8,"三相4線":17.8};
+var DV={"単相2線":100,"直流2線":600,"三相3線":200,"単相3線":100,"三相4線":240};
+var SZ=[2,3.5,5.5,8,14,22,38,60,100,150,200,250,325];
+function calc(k,L,I,A){return k*L*I/(1000*A)}
+function need(k,L,I,V,p){var a=k*L*I/(1000*V*p/100);for(var i=0;i<SZ.length;i++){if(SZ[i]>=a-1e-9)return SZ[i]}return null}
+var tb=document.querySelector('#t tbody');
+function row(d){d=d||{};var tr=document.createElement('tr');
+ var m=d.m||'三相3線';
+ tr.innerHTML='<td><input class="n" value="'+(d.n||'')+'" placeholder="幹線1"></td>'+
+ '<td><select class="m">'+Object.keys(K).map(function(x){return '<option'+(x===m?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'+
+ '<td><input class="v" type="number" inputmode="decimal" value="'+(d.v||DV[m])+'"></td>'+
+ '<td><input class="l" type="number" inputmode="decimal" value="'+(d.l||'')+'"></td>'+
+ '<td><input class="i" type="number" inputmode="decimal" value="'+(d.i||'')+'"></td>'+
+ '<td><select class="a">'+SZ.map(function(x){return '<option'+(x==(d.a||14)?' selected':'')+'>'+x+'</option>'}).join('')+'</select></td>'+
+ '<td><input class="p" type="number" inputmode="decimal" value="'+(d.p||2)+'"></td>'+
+ '<td class="o e"></td><td class="o r"></td><td class="j"></td><td class="o q"></td><td><button class="del" title="この行を消す">✕ この回路を消す</button></td>';
+ tb.appendChild(tr);upd(tr)}
+function g(tr,c){return tr.querySelector('.'+c)}
+function upd(tr){var m=g(tr,'m').value,k=K[m],V=+g(tr,'v').value,L=+g(tr,'l').value,I=+g(tr,'i').value,A=+g(tr,'a').value,p=+g(tr,'p').value;
+ var e=g(tr,'e'),r=g(tr,'r'),j=g(tr,'j'),q=g(tr,'q');
+ if(!(V>0&&L>0&&I>0&&p>0)){e.textContent=r.textContent=q.textContent='';j.textContent='';j.className='j';return}
+ var x=calc(k,L,I,A),pc=x/V*100;e.textContent=x.toFixed(2);r.textContent=pc.toFixed(2);
+ var ok=pc<=p+1e-9;j.textContent=ok?'OK':'太さを上げる';j.className='j '+(ok?'ok':'ng');
+ var nd=need(k,L,I,V,p);q.textContent=nd===null?'325を超える':nd}
+tb.addEventListener('input',function(ev){var tr=ev.target.closest('tr');if(ev.target.classList.contains('m')){g(tr,'v').value=DV[ev.target.value]}upd(tr);save()});
+tb.addEventListener('change',function(ev){var tr=ev.target.closest('tr');if(ev.target.classList.contains('m')){g(tr,'v').value=DV[ev.target.value]}upd(tr);save()});
+tb.addEventListener('click',function(ev){if(ev.target.classList.contains('del')){ev.target.closest('tr').remove();save()}});
+function data(){return [].map.call(tb.rows,function(tr){return{n:g(tr,'n').value,m:g(tr,'m').value,v:g(tr,'v').value,l:g(tr,'l').value,i:g(tr,'i').value,a:g(tr,'a').value,p:g(tr,'p').value}})}
+function save(){try{localStorage.setItem('vd',JSON.stringify(data()))}catch(e){}}
+document.getElementById('add').onclick=function(){row();save()};
+document.getElementById('clr').onclick=function(){tb.innerHTML='';row();save()};
+document.getElementById('copy').onclick=function(){var h=['回路名','方式','基準の電圧V','こう長m','電流A','太さmm2','許容%','電圧降下V','降下率%','判定','必要な太さmm2'];
+ var s=[h.join('\t')].concat([].map.call(tb.rows,function(tr){return[g(tr,'n').value,g(tr,'m').value,g(tr,'v').value,g(tr,'l').value,g(tr,'i').value,g(tr,'a').value,g(tr,'p').value,g(tr,'e').textContent,g(tr,'r').textContent,g(tr,'j').textContent,g(tr,'q').textContent].join('\t')})).join('\n');
+ var m=document.getElementById('msg');try{navigator.clipboard.writeText(s).then(function(){m.textContent='コピーしました。エクセルに貼り付けてください。'},function(){m.textContent='コピーできませんでした。表を選んでコピーしてください。'})}catch(e){m.textContent='コピーできませんでした。表を選んでコピーしてください。'}};
+var init=null;try{init=JSON.parse(localStorage.getItem('vd'))}catch(e){}
+if(init&&init.length){init.forEach(row)}else{row({n:'（例）幹線1',m:'三相3線',l:50,i:60,a:22,p:2});row()}
+window.__calc=calc;window.__need=need;window.__K=K;
+
+(function(){function lab(){var h=[].map.call(document.querySelectorAll('#t thead th'),function(x){return x.textContent.replace(/\s+/g,' ')});[].forEach.call(document.querySelectorAll('#t tbody tr'),function(tr){[].forEach.call(tr.cells,function(td,i){if(h[i])td.setAttribute('data-l',h[i])})})}
+lab();new MutationObserver(lab).observe(document.querySelector('#t tbody'),{childList:true})})();
+</script></body></html>

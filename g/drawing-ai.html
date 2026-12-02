@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>図面をAIに読ませて、数量拾いの下書きを作る手順</title><style>@page{size:A4;margin:15mm}
+*{box-sizing:border-box}
+body{font-family:"Yu Gothic","游ゴシック","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif;color:#1b2733;font-size:16px;line-height:1.85;margin:0;background:#f5f3ee}
+.sheet{max-width:760px;margin:0 auto;background:#fff;padding:0 18px 28px}
+.cover{background:#0a1430;color:#fff;padding:30px 20px 24px;margin:0 -18px 22px;border-bottom:5px solid #f5c400}
+.cover small{color:#f5c400;font-weight:700;letter-spacing:.1em;font-size:13px}
+.cover h1{font-size:25px;line-height:1.45;margin:6px 0 10px}
+.cover p{margin:0;color:#c9d4e6;font-size:14.5px}
+.toc{background:#f5f3ee;border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:14.5px}
+.toc b{display:block;margin-bottom:4px}.toc a{color:#0a3a7a;display:block;padding:5px 0;text-decoration:none;border-bottom:1px dashed #d8d1c0}.toc a:last-child{border:0}
+h2{font-size:19px;margin:30px 0 10px;border-left:6px solid #f5c400;padding-left:10px;line-height:1.5}
+h3{font-size:16.5px;margin:22px 0 6px}
+p{margin:0 0 10px}ul,ol{margin:0 0 12px;padding-left:1.4em}li{margin-bottom:5px}
+.box{background:#f5f3ee;border:1px solid #d8d1c0;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.warn{background:#fdeeea;border:1px solid #f0b6aa;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.pr{background:#fffbe6;border:1px solid #e6d37a;border-left:5px solid #f5c400;border-radius:6px;padding:12px 14px 14px;margin:0 0 16px;font-size:15px;line-height:1.75}
+.pr .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pr .hd b{font-size:13px;color:#7a6400}
+.pr .tx{white-space:pre-wrap}
+.cp{font-family:inherit;font-size:14px;font-weight:700;border:0;border-radius:6px;padding:9px 14px;min-height:40px;background:#0a1430;color:#fff;cursor:pointer}
+.cp.done{background:#1d6f42}
+.tw{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border:1px solid #c9d0cb;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef3ef}
+.foot{margin-top:28px;border-top:1px solid #c9d0cb;padding-top:10px;font-size:12.5px;color:#5d6b78}
+@media print{
+ body{background:#fff;font-size:10.6pt;line-height:1.75}
+ .sheet{max-width:none;padding:0}.cover{margin:0 0 8mm;border-radius:6px;padding:14mm 12mm 10mm}
+ .cover h1{font-size:21pt}.cp,.toc{display:none}
+ h2{font-size:13.5pt;margin:8mm 0 3mm;break-after:avoid}h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid}
+ .pr,.box,.warn,table{break-inside:avoid;font-size:10pt}
+}
+</style></head><body><div class="sheet"><div class="cover"><small>GUIDE 04</small><h1>図面をAIに読ませて、<br>数量拾いの下書きを作る手順</h1><p>そのまま貼って使える指示文 10本つき</p></div>
+<div class="toc"><b>もくじ</b></div>
+<h2>はじめに：AIに任せる所と、人が見る所</h2>
+<p>AIは図面の PDF を読めます。ただし、任せてよいのは「下書き」と「照らし合わせ」までです。次の表のとおりに分けると、手戻りが減ります。</p>
+<div class="tw"><table><tr><th style="width:50%">AIに任せやすい</th><th>人が見る</th></tr>
+<tr><td>凡例・記号の一覧を作る<br>機器や器具の「個数」を数える<br>図面と仕様書の食い違いを探す<br>質疑に出す点を洗い出す<br>自分の拾いとの差を見つける</td><td>ケーブルや配管の「長さ」（縮尺と立ち上がり）<br>小さい文字・かすれた文字<br>図面にない現場の条件<br>最後の数量と金額</td></tr></table></div>
+<div class="warn"><b>始める前に、2つだけ確かめます。</b><br>1. お客様の図面を AI に入れてよいか（契約・秘密保持の決まり）。<br>2. 使う AI の設定で、入れた内容が学習に使われない設定になっているか。</div>
+<h2>手順（5つ）</h2>
+<ol><li><b>図面を分ける</b>：1回に入れるのは、1枚か、同じ系統の2〜3枚まで。全部を一度に入れると読み落としが増えます。</li>
+<li><b>先に凡例を読ませる</b>（指示文1）：記号の意味をAIと合わせてから数えさせます。</li>
+<li><b>個数を拾わせる</b>（指示文2〜4）：表の形で出させ、「読めなかった所」も必ず書かせます。</li>
+<li><b>自分の拾いと照らし合わせる</b>（指示文5〜6）：差が出た所だけ、図面に戻って見ます。</li>
+<li><b>質疑と見直し</b>（指示文7〜10）：出す前の確かめに使います。</li></ol>
+<h2>指示文 10本</h2>
+<p>【　】の中だけ、自分の案件に合わせて書き換えます。図面の PDF を添付して、そのまま貼ってください。「コピーする」を押すと、文がそのままコピーされます。</p>
+<h3>1. 凡例を読ませる</h3><div class="pr"><b>指示文1</b>添付の図面は【太陽光発電所の電気設備図】です。まず数量は数えずに、図面の凡例・記号・略号を全部読み取り、「記号／意味／図面のどこに書いてあるか」の表にしてください。読めない・意味が分からない記号は、推測せずに「不明」と書いてください。</div>
+<h3>2. 個数を拾わせる</h3><div class="pr"><b>指示文2</b>さきほどの凡例を使って、この図面にある機器・器具の個数を数えてください。「品名／規格／個数／図面のどの範囲で数えたか」の表にしてください。数えにくかった所、重なって見えにくい所は、表の下に「確かめてほしい所」として書いてください。長さ（m）はまだ出さないでください。</div>
+<h3>3. 系統ごとにまとめさせる</h3><div class="pr"><b>指示文3</b>この単線結線図から、系統ごとに「起点／終点／ケーブルの種類と太さ／本数」を表にしてください。図面に書いていない項目は空欄にして、空欄の理由を書いてください。推測で埋めないでください。</div>
+<h3>4. 長さの「拾い方」を決めさせる</h3><div class="pr"><b>指示文4</b>この配置図の縮尺は【1/200】です。ケーブルの長さを拾うために、どの経路を通ると読み取れるかを、系統ごとに文章で説明してください。長さの数字は出さなくてかまいません。立ち上がり・余長・機器の中の引き回しなど、図面の線だけでは足りない長さがありそうな所を挙げてください。</div>
+<h3>5. 自分の拾いと照らし合わせる</h3><div class="pr"><b>指示文5</b>下に、自分が拾った数量の表を貼ります。あなたが数えた結果と比べて、「品名／自分の数量／あなたの数量／差／考えられる理由」の表にしてください。差がない行は出さなくてかまいません。どちらが正しいかは決めつけず、図面のどこを見直せばよいかを書いてください。
+【自分の拾いの表を貼る】</div>
+<h3>6. 拾いもれを探させる</h3><div class="pr"><b>指示文6</b>この図面と仕様書を見て、自分の拾いの表に入っていないが、工事に必要になりそうな物を挙げてください。接地、ハンドホール、支持材、防火区画の処理、試験と申請のように、図面の線としては出てこない物を中心に見てください。「物／なぜ必要と考えたか／図面・仕様書のどこが根拠か」で書いてください。根拠が示せない物は「要確認」としてください。</div>
+<h3>7. 図面と仕様書の食い違いを探す</h3><div class="pr"><b>指示文7</b>添付の図面と仕様書を比べて、内容が食い違っている所、片方にしか書いていない所を挙げてください。「項目／図面の記載／仕様書の記載／どこに書いてあるか」の表にしてください。</div>
+<h3>8. 質疑に出す点を洗い出す</h3><div class="pr"><b>指示文8</b>この図面で見積をするうえで、発注者に確かめたほうがよい点を挙げてください。金額に効く順に並べ、それぞれ「確かめたいこと／なぜ金額に効くか／そのまま出せる質問の文」を書いてください。</div>
+<h3>9. 見積の条件を書き出す</h3><div class="pr"><b>指示文9</b>ここまでの内容から、見積書に付ける「見積の条件」の下書きを作ってください。含むもの、含まないもの、前提にしたこと（図面の版・日付を含む）を、箇条書きで短く書いてください。分からないことは条件に書かず、「未確認」として別に挙げてください。</div>
+<h3>10. 出す前の見直し</h3><div class="pr"><b>指示文10</b>下に見積の内訳を貼ります。数量と単位の組み合わせがおかしい行、同じ物が二重に入っていそうな行、桁が1つ違っていそうな行を挙げてください。金額の高い低いは判断しなくてかまいません。
+【内訳を貼る】</div>
+<h2>うまくいかないときは</h2>
+<ul><li><b>数が合わない</b>：図面を半分に切って入れ直します。範囲を狭くすると合いやすくなります。</li>
+<li><b>文字を読み違える</b>：その部分だけ拡大した画像を追加で入れます。</li>
+<li><b>もっともらしく埋めてくる</b>：「推測で埋めない。分からない所は不明と書く」を毎回入れます。</li>
+<li><b>長さを出してくる</b>：長さは人が測ります。AIの出した長さは使いません。</li></ul>
+<div class="box">拾う時間がない月は、図面1枚を無料で拾ってお返ししています（2営業日・毎月5社まで）。<br>https://sekisan.link-111.com/</div><p class="foot">やすくに（建設・電気15年 × AI）　下書きと確かめのための資料です。構造・電気の最後の判断は、資格を持った人が行ってください。</p></div><script>
+(function(){[].forEach.call(document.querySelectorAll('.pr'),function(p){var b=p.querySelector('b');var lab=b?b.textContent:'';if(b)b.remove();var t=p.textContent.replace(/^\s+/,'');
+ p.innerHTML='<div class="hd"><b></b><button class="cp" type="button">コピーする</button></div><div class="tx"></div>';p.querySelector('b').textContent=lab;p.querySelector('.tx').textContent=t;
+ p.querySelector('.cp').addEventListener('click',function(ev){var bt=ev.currentTarget;function ok(){bt.textContent='コピーしました';bt.classList.add('done');setTimeout(function(){bt.textContent='コピーする';bt.classList.remove('done')},1800)}
+  function fb(){var r=document.createRange();r.selectNodeContents(p.querySelector('.tx'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){bt.textContent='文を長押しでコピー'}}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}})});
+ var toc=document.querySelector('.toc');if(toc){[].forEach.call(document.querySelectorAll('h2'),function(h,i){h.id='s'+i;var a=document.createElement('a');a.href='#s'+i;a.textContent=h.textContent;toc.appendChild(a)})}
+})();
+</script></body></html>

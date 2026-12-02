@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>AIに、自分用の計算ツールを作らせる手順書</title><style>@page{size:A4;margin:15mm}
+*{box-sizing:border-box}
+body{font-family:"Yu Gothic","游ゴシック","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP",Meiryo,sans-serif;color:#1b2733;font-size:16px;line-height:1.85;margin:0;background:#f5f3ee}
+.sheet{max-width:760px;margin:0 auto;background:#fff;padding:0 18px 28px}
+.cover{background:#0a1430;color:#fff;padding:30px 20px 24px;margin:0 -18px 22px;border-bottom:5px solid #f5c400}
+.cover small{color:#f5c400;font-weight:700;letter-spacing:.1em;font-size:13px}
+.cover h1{font-size:25px;line-height:1.45;margin:6px 0 10px}
+.cover p{margin:0;color:#c9d4e6;font-size:14.5px}
+.toc{background:#f5f3ee;border-radius:8px;padding:12px 16px;margin:0 0 20px;font-size:14.5px}
+.toc b{display:block;margin-bottom:4px}.toc a{color:#0a3a7a;display:block;padding:5px 0;text-decoration:none;border-bottom:1px dashed #d8d1c0}.toc a:last-child{border:0}
+h2{font-size:19px;margin:30px 0 10px;border-left:6px solid #f5c400;padding-left:10px;line-height:1.5}
+h3{font-size:16.5px;margin:22px 0 6px}
+p{margin:0 0 10px}ul,ol{margin:0 0 12px;padding-left:1.4em}li{margin-bottom:5px}
+.box{background:#f5f3ee;border:1px solid #d8d1c0;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.warn{background:#fdeeea;border:1px solid #f0b6aa;border-radius:8px;padding:12px 14px;margin:0 0 16px}
+.pr{background:#fffbe6;border:1px solid #e6d37a;border-left:5px solid #f5c400;border-radius:6px;padding:12px 14px 14px;margin:0 0 16px;font-size:15px;line-height:1.75}
+.pr .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pr .hd b{font-size:13px;color:#7a6400}
+.pr .tx{white-space:pre-wrap}
+.cp{font-family:inherit;font-size:14px;font-weight:700;border:0;border-radius:6px;padding:9px 14px;min-height:40px;background:#0a1430;color:#fff;cursor:pointer}
+.cp.done{background:#1d6f42}
+.tw{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{border:1px solid #c9d0cb;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef3ef}
+.foot{margin-top:28px;border-top:1px solid #c9d0cb;padding-top:10px;font-size:12.5px;color:#5d6b78}
+@media print{
+ body{background:#fff;font-size:10.6pt;line-height:1.75}
+ .sheet{max-width:none;padding:0}.cover{margin:0 0 8mm;border-radius:6px;padding:14mm 12mm 10mm}
+ .cover h1{font-size:21pt}.cp,.toc{display:none}
+ h2{font-size:13.5pt;margin:8mm 0 3mm;break-after:avoid}h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid}
+ .pr,.box,.warn,table{break-inside:avoid;font-size:10pt}
+}
+</style></head><body><div class="sheet"><div class="cover"><small>GUIDE 05</small><h1>AIに、自分用の計算ツールを<br>作らせる手順書</h1><p>プログラムを書かずに、ブラウザで動く道具を作る。指示文つき</p></div>
+<div class="toc"><b>もくじ</b></div>
+<h2>何ができるか</h2>
+<p>ChatGPT や Claude に文章で頼むと、ブラウザで開くだけで動く計算の道具（1つの HTML ファイル）を作ってくれます。特典の「電圧降下とケーブル太さの計算ツール」と「数量拾いの自動集計ツール」は、この手順で作りました。</p>
+<div class="box"><b>向いているもの</b>：決まった式に数字を入れる計算、表の集計、単位の換算、チェック表。<br><b>向いていないもの</b>：判断が要るもの、図面を描くもの、会社の基幹のシステム。</div>
+<h2>手順（5つ）</h2>
+<h3>1. 作る物を、4行で書く</h3>
+<p>いちばん大事な手順です。AIは、書いていないことを勝手に決めます。次の4つを先に書きます。</p>
+<div class="tw"><table><tr><th style="width:26%">書くこと</th><th>例（電圧降下のツール）</th></tr>
+<tr><td>入れる数字</td><td>配線の方式、基準の電圧、こう長、電流、太さ、許容の%</td></tr>
+<tr><td>出したい結果</td><td>電圧降下（V）、降下率（%）、判定、必要な太さ</td></tr>
+<tr><td>使う式と出どころ</td><td>e＝K×L×I÷（1000×A）。K は方式ごとに 35.6／30.8／17.8（内線規程の簡略式）</td></tr>
+<tr><td>使う場面</td><td>スマホでも使う。行を足せる。結果をエクセルに貼りたい</td></tr></table></div>
+<div class="warn"><b>式は、自分で決めて渡します。</b>「電圧降下を計算して」とだけ頼むと、AIが式を選びます。その式が合っているかを後から確かめるほうが大変です。</div>
+<h3>2. 作らせる</h3>
+<div class="pr"><b>指示文A（作らせる）</b>ブラウザで開くだけで動く計算ツールを、1つの HTML ファイルで作ってください。外部のライブラリは使わないでください。
+
+・入れる数字：【　】
+・出したい結果：【　】
+・使う式：【　】（出どころ：【　】）
+・使う場面：【スマホでも使う／行を足せる／結果をコピーしてエクセルに貼れる】
+
+決まり：
+1. 入れる所は黄色、結果は緑にする
+2. 使った式と、この式が使えない場合を、画面の下に日本語で書く
+3. 数字が入っていない所は、結果を空欄にする（0 や NaN を出さない）
+4. 式を勝手に変えたり足したりしない。分からない所は、作る前に質問する</div>
+<h3>3. 手計算の3件で確かめる</h3>
+<p>できたツールを開く前に、電卓で3件だけ計算しておきます。ふつうの値、小さい値、大きい値の3つです。ツールの結果と合えば次へ進みます。</p>
+<div class="pr"><b>指示文B（確かめさせる）</b>このツールの計算が正しいかを確かめたいです。次の3件について、式に数字を入れた途中の計算と結果を書いてください。そのあと、ツールのコードが同じ計算になっているかを確かめ、違う所があれば直してください。
+1. 【入れる数字】→ 自分の手計算の結果【　】
+2. 【　】→【　】
+3. 【　】→【　】</div>
+<h3>4. 間違った使い方を防ぐ</h3>
+<div class="pr"><b>指示文C（守りを足す）</b>このツールを、作った本人以外が使います。次を足してください。
+1. マイナスや文字が入ったときは、結果を出さずに、その欄を赤くする
+2. 結果の横に単位を書く
+3. 「この式で見ていないこと」を画面の下に箇条書きで書く（例：許容電流は別に確かめる）
+4. 作った日と版の番号を画面の下に書く</div>
+<h3>5. 使う範囲を決めて、配る</h3>
+<ul><li>ファイルを保存して、ダブルクリックで開けば使えます。メールや LINE で送れます。</li>
+<li>「下書きと確かめのための道具」と画面に書いておきます。提出する計算書の代わりにはしません。</li>
+<li>式や係数が変わったら（規程の改定など）、版の番号を上げて作り直します。</li></ul>
+<h2>うまくいかないときの直し方</h2>
+<div class="tw"><table><tr><th style="width:34%">起きること</th><th>こう頼む</th></tr>
+<tr><td>結果が手計算と合わない</td><td>指示文Bで、途中の計算を書かせる。どの行で違うかが分かります</td></tr>
+<tr><td>スマホで表がはみ出す</td><td>「表は横にスクロールできるようにして。文字は 15px 以上」</td></tr>
+<tr><td>直すたびに別の所が壊れる</td><td>「変えるのは【　】だけ。ほかの所は一字も変えない」</td></tr>
+<tr><td>頼んでいない機能が増える</td><td>「頼んだこと以外は足さない。足したいときは先に聞く」</td></tr></table></div>
+<h2>次に作りやすい道具（例）</h2>
+<ul><li>電線管の太さの選定（電線の本数と太さから、占有率で見る）</li>
+<li>幹線の負荷の集計（盤ごとの負荷を足して、需要率を掛ける）</li>
+<li>工程表の日数の計算（数量 ÷ 1日の施工量）</li>
+<li>見積の有効期限・支払条件の文を選んで作る道具</li></ul>
+<p>どれも、手順1の「4行」を書ければ作れます。式と出どころを自分で決めることだけ、忘れないでください。</p><p class="foot">やすくに（建設・電気15年 × AI）　下書きと確かめのための資料です。構造・電気の最後の判断は、資格を持った人が行ってください。</p></div><script>
+(function(){[].forEach.call(document.querySelectorAll('.pr'),function(p){var b=p.querySelector('b');var lab=b?b.textContent:'';if(b)b.remove();var t=p.textContent.replace(/^\s+/,'');
+ p.innerHTML='<div class="hd"><b></b><button class="cp" type="button">コピーする</button></div><div class="tx"></div>';p.querySelector('b').textContent=lab;p.querySelector('.tx').textContent=t;
+ p.querySelector('.cp').addEventListener('click',function(ev){var bt=ev.currentTarget;function ok(){bt.textContent='コピーしました';bt.classList.add('done');setTimeout(function(){bt.textContent='コピーする';bt.classList.remove('done')},1800)}
+  function fb(){var r=document.createRange();r.selectNodeContents(p.querySelector('.tx'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){bt.textContent='文を長押しでコピー'}}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}})});
+ var toc=document.querySelector('.toc');if(toc){[].forEach.call(document.querySelectorAll('h2'),function(h,i){h.id='s'+i;var a=document.createElement('a');a.href='#s'+i;a.textContent=h.textContent;toc.appendChild(a)})}
+})();
+</script></body></html>
